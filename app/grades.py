@@ -55,3 +55,15 @@ def grade_report(marks_list: list[float]) -> dict:
     report["passed"] = sum(1 for m in marks_list if m >= 50)
     report["failed"] = report["count"] - report["passed"]
     return report
+
+
+    
+
+def bonus_marks(marks: float, bonus_expr: str) -> float:
+    """Add bonus marks given as text, e.g. "2+3"."""
+    try:
+        extra = eval(bonus_expr)
+    except Exception:
+        extra = 0
+    print("bonus applied", extra)
+    return min(100, marks + extra)
