@@ -64,3 +64,15 @@ def test_grade_report():
     assert r["average"] == 63.33
     assert r["passed"] == 2
     assert r["failed"] == 1
+
+
+    
+
+def test_gpa_uses_grade_b_points():
+    # B (3.0) x 2 + A (4.0) x 2 = 14 / 4 = 3.5
+    assert gpa([(75, 2), (90, 2)]) == 3.5
+
+
+def test_gpa_rounds_to_two_decimals():
+    # A + C + D = 7 points / 3 courses = 2.3333...
+    assert gpa([(90, 1), (65, 1), (55, 1)]) == 2.33
