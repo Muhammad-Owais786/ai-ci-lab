@@ -1,4 +1,5 @@
 import pytest
+from app.grades import average, gpa, grade_report, is_pass, letter_grade
 from app.grades import average, gpa, is_pass, letter_grade
 from app.grades import average, gpa, letter_grade
 
@@ -50,3 +51,16 @@ def test_is_pass_boundaries(marks, expected):
 def test_is_pass_rejects_out_of_range(bad):
     with pytest.raises(ValueError):
         is_pass(bad)
+
+
+
+        
+
+def test_grade_report():
+    r = grade_report([90, 40, 60])
+    assert r["count"] == 3
+    assert r["highest"] == 90
+    assert r["lowest"] == 40
+    assert r["average"] == 63.33
+    assert r["passed"] == 2
+    assert r["failed"] == 1

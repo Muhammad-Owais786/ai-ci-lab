@@ -41,3 +41,17 @@ def is_pass(marks: float) -> bool:
     if not 0 <= marks <= 100:
         raise ValueError("marks must be between 0 and 100")
     return marks >= 50
+
+
+    
+
+def grade_report(marks_list: list[float]) -> dict:
+    """Class summary (untested on purpose)."""
+    report = {}
+    report["count"] = len(marks_list)
+    report["highest"] = max(marks_list)
+    report["lowest"] = min(marks_list)
+    report["average"] = average(marks_list)
+    report["passed"] = sum(1 for m in marks_list if m >= 50)
+    report["failed"] = report["count"] - report["passed"]
+    return report
