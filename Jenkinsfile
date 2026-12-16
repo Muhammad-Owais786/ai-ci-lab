@@ -31,8 +31,9 @@ pipeline {
                 sh '''
                     . "$VENV/bin/activate"
                     status=0
-                    pytest --junitxml=reports/junit.xml --cov=app --cov-report=term > reports/pytest.log 2>&1 || status=$?
-                    cat reports/pytest.log
+                    // pytest --junitxml=reports/junit.xml --cov=app --cov-report=term > reports/pytest.log 2>&1 || status=$?
+                    // cat reports/pytest.log
+                    pytest --junitxml=reports/junit.xml --cov=app --cov-report=term --cov-fail-under=90 > reports/pytest.log 2>&1 || status=$?
                     exit $status
                 '''
             }

@@ -30,11 +30,11 @@ jobs:
       - name: Lint (ruff)
         run: ruff check .
 
-      - name: Run tests
+            - name: Run tests
         shell: bash
         run: |
           mkdir -p reports
-          pytest --junitxml=reports/junit.xml --cov=app --cov-report=term \
+          pytest --junitxml=reports/junit.xml --cov=app --cov-report=term --cov-fail-under=90 \
             2>&1 | tee reports/pytest.log
 
       - name: AI explains the failure
