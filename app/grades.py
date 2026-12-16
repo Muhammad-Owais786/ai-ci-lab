@@ -55,6 +55,3 @@ def grade_report(marks_list: list[float]) -> dict:
     report["passed"] = sum(1 for m in marks_list if m >= 50)
     report["failed"] = report["count"] - report["passed"]
     return report
-
-
-        return round(points / total_credits, 1)
