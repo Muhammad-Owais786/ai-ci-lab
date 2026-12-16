@@ -25,6 +25,9 @@ RULES = [
     (r"==\s*None", "LOW", "use 'is None'"),
     (r"\bprint\(", "LOW", "print() left in code; use logging"),
     (r"TODO|FIXME", "LOW", "unfinished work"),
+
+        (r"shell\s*=\s*True", "HIGH", "subprocess with shell=True allows command injection"),
+    (r"pickle\.loads?\(", "HIGH", "unpickling untrusted data can run code"),
 ]
 
 
