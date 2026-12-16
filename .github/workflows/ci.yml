@@ -67,12 +67,19 @@ jobs:
 
       - run: pip install requests
 
-      - name: AI code review of the changed lines
+      # - name: AI code review of the changed lines
+      #   env:
+      #     AI_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      #   run: |
+      #     python ai/ai_review.py --base "origin/${{ github.base_ref }}" \
+      #       --out reports/ai_review.md
+
+            - name: AI code review of the changed lines
         env:
           AI_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python ai/ai_review.py --base "origin/${{ github.base_ref }}" \
-            --out reports/ai_review.md
+            --out reports/ai_review.md --fail-on-high
 
       - name: Add review to the run summary
         if: always()
